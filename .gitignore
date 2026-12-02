@@ -1,0 +1,36 @@
+# Datasets and data files (privacy and size)
+*.feather
+*.csv
+!data/example/*.csv
+*.xlsx
+*.parquet
+
+# Saved model artifacts: they embed the fitted vocabulary built on
+# protected clinical text and must NEVER be committed.
+*.pkl
+*.joblib
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# System and IDE files
+.DS_Store
+.vscode/
+.idea/
+
+# Checkpoints generated during deep-learning experiments (legacy)
+checkpoints/
+best_model/
+*.pt
+*.bin

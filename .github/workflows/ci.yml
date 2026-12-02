@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Smoke run - inpatient (5-fold CV, quick tuning)
+        run: |
+          python inpatient/inpatient_pipeline.py \
+            --data_dir data/example \
+            --disease_name bronchiolitis \
+            --pos_filename inpatient_pos.csv \
+            --neg_filename inpatient_neg.csv \
+            --eval_method kfold \
+            --n_iter 2
+
+      - name: Smoke run - outpatient (single text, logistic, split)
+        run: |
+          python outpatient/outpatient_pipeline.py \
+            --data_dir data/example \
+            --disease_name bronchiolite \
+            --pos_filename outpatient_pos.csv \
+            --neg_filename outpatient_neg.csv \
+            --classifier logistic \
+            --eval_method split
+
+      - name: Smoke run - outpatient (multi-column, LinearSVC, CV)
+        run: |
+          python outpatient/outpatient_pipeline.py \
+            --data_dir data/example \
+            --disease_name bronchiolite \
+            --pos_filename outpatient_pos.csv \
+            --neg_filename outpatient_neg.csv \
+            --multi_column --classifier linearsvc --eval_method kfold
