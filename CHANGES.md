@@ -10,7 +10,7 @@ defensive (same results on valid data).
 ## Packaging (no behaviour impact)
 
 1. **Notebooks → scripts.** The code moved from `code_for_paper.ipynb` to
-   `inpatient/inpatient_pipeline.py` and `outpatient/outpatient_pipeline.py`,
+   `hospital_based/hospital_based_pipeline.py` and `primary_care/primary_care_pipeline.py`,
    matching the filenames already promised by the READMEs. (The notebooks
    could not actually run as notebooks: `argparse` reads the kernel's
    `sys.argv` and exits. `notebooks/example_run.ipynb` now provides a working
@@ -26,7 +26,19 @@ defensive (same results on valid data).
 5. `CONTRIBUTING.md`: fixed a broken markdown link inside a `bash` block;
    added the data/artifact policy and test instructions.
 
-## Outpatient
+## Terminology rebrand
+
+22. **Renamed the two settings and all their files.** `outpatient/` ->
+    `primary_care/` and `inpatient/` -> `hospital_based/` (pipeline modules,
+    example datasets and test files renamed accordingly, e.g.
+    `primary_care_pipeline.py`, `hospital_based_pos.csv`). All docs, CLI help,
+    printed output and saved artifact metadata use the new terminology:
+    *primary-care setting* for the outpatient pipeline and *hospital-based
+    setting* for the inpatient pipeline. The `.pkl` artifact suffix changed
+    accordingly (`{disease_name}_primary_care.pkl` /
+    `{disease_name}_hospital_based.pkl`).
+
+## Primary-care setting
 
 6. ⚠️ **`preprocess_otite`: word-boundary matching.** The `oma` keyword
    previously matched inside longer words (`carcinoma` → `carcin oma`),
@@ -54,7 +66,7 @@ defensive (same results on valid data).
     the positive file's extension was applied to both files, silently
     misreading e.g. a `.csv` negative next to a `.feather` positive.
 
-## Inpatient
+## Hospital-based setting
 
 13. **Explicit column validation** (`testo` required; `guiddocumento` carried
     along when present in *both* files) replacing an `available_cols`

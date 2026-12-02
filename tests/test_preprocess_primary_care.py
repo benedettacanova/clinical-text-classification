@@ -1,6 +1,6 @@
-"""Unit tests for the outpatient disease-specific preprocessing."""
+"""Unit tests for the primary-care setting disease-specific preprocessing."""
 
-from outpatient_pipeline import (
+from primary_care_pipeline import (
     preprocess_bronchite,
     preprocess_faringite,
     preprocess_laringite_sinusite,

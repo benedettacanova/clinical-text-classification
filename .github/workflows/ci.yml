@@ -22,31 +22,31 @@ jobs:
       - name: Unit tests
         run: pytest -q
 
-      - name: Smoke run - inpatient (5-fold CV, quick tuning)
+      - name: Smoke run - hospital-based setting (5-fold CV, quick tuning)
         run: |
-          python inpatient/inpatient_pipeline.py \
+          python hospital_based/hospital_based_pipeline.py \
             --data_dir data/example \
             --disease_name bronchiolitis \
-            --pos_filename inpatient_pos.csv \
-            --neg_filename inpatient_neg.csv \
+            --pos_filename hospital_based_pos.csv \
+            --neg_filename hospital_based_neg.csv \
             --eval_method kfold \
             --n_iter 2
 
-      - name: Smoke run - outpatient (single text, logistic, split)
+      - name: Smoke run - primary-care setting (single text, logistic, split)
         run: |
-          python outpatient/outpatient_pipeline.py \
+          python primary_care/primary_care_pipeline.py \
             --data_dir data/example \
             --disease_name bronchiolite \
-            --pos_filename outpatient_pos.csv \
-            --neg_filename outpatient_neg.csv \
+            --pos_filename primary_care_pos.csv \
+            --neg_filename primary_care_neg.csv \
             --classifier logistic \
             --eval_method split
 
-      - name: Smoke run - outpatient (multi-column, LinearSVC, CV)
+      - name: Smoke run - primary-care setting (multi-column, LinearSVC, CV)
         run: |
-          python outpatient/outpatient_pipeline.py \
+          python primary_care/primary_care_pipeline.py \
             --data_dir data/example \
             --disease_name bronchiolite \
-            --pos_filename outpatient_pos.csv \
-            --neg_filename outpatient_neg.csv \
+            --pos_filename primary_care_pos.csv \
+            --neg_filename primary_care_neg.csv \
             --multi_column --classifier linearsvc --eval_method kfold

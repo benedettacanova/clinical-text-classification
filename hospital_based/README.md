@@ -1,7 +1,7 @@
-# Inpatient Clinical Text Classification
+# Hospital-based setting: Clinical Text Classification
 
-Code and instructions for classifying inpatient discharge summaries and
-hospital reports for a target medical condition using a classical Machine
+Code and instructions for classifying discharge summaries and
+hospital reports from the hospital-based setting for a target medical condition using a classical Machine
 Learning model (Random Forest).
 
 ---
@@ -63,7 +63,7 @@ the tuning.
 ### 1. Stratified 5-Fold Cross-Validation (Default)
 
 ```bash
-python inpatient_pipeline.py \
+python hospital_based_pipeline.py \
     --data_dir "/path/to/project/data" \
     --disease_name "bronchiolitis" \
     --pos_filename "bronchioliti_fse_pos.feather" \
@@ -75,7 +75,7 @@ python inpatient_pipeline.py \
 ### 2. Train / Test Split (70 / 30)
 
 ```bash
-python inpatient_pipeline.py \
+python hospital_based_pipeline.py \
     --data_dir "/path/to/project/data" \
     --disease_name "bronchiolitis" \
     --pos_filename "bronchioliti_fse_pos.csv" \
@@ -87,11 +87,11 @@ python inpatient_pipeline.py \
 ### 3. Synthetic smoke run (no real data needed)
 
 ```bash
-python inpatient/inpatient_pipeline.py \
+python hospital_based/hospital_based_pipeline.py \
     --data_dir data/example \
     --disease_name bronchiolitis \
-    --pos_filename inpatient_pos.csv \
-    --neg_filename inpatient_neg.csv \
+    --pos_filename hospital_based_pos.csv \
+    --neg_filename hospital_based_neg.csv \
     --eval_method kfold --n_iter 2
 ```
 

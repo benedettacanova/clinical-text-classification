@@ -1,6 +1,6 @@
-# Outpatient Clinical Text Classification
+# Primary-care setting: Clinical Text Classification
 
-Code and instructions for classifying outpatient clinical records (Pedi@net
+Code and instructions for classifying clinical records from the primary-care setting (Pedi@net
 database) across various pediatric conditions (e.g., otitis, bronchitis,
 pharyngitis, sinusitis) using classical Machine Learning models.
 
@@ -54,7 +54,7 @@ version, documented here explicitly):
 | `laringtrach`, `sinusite` | `preprocess_laringite_sinusite` | — |
 | `bronchiolite`, `polmonite` | — (raw text) | — |
 
-Keyword behaviour (see `outpatient_pipeline.py` for the exact lists):
+Keyword behaviour (see `primary_care_pipeline.py` for the exact lists):
 
 * **Otitis**: isolates `OMA`, `OMAR` (and `otite`) while leaving longer words
   such as `parotite` or `carcinoma` untouched.
@@ -94,7 +94,7 @@ were split). See `CHANGES.md`.
 ### 1. Single Text Pipeline with Logistic Regression (5-Fold CV)
 
 ```bash
-python outpatient_pipeline.py \
+python primary_care_pipeline.py \
     --data_dir "/path/to/project/data" \
     --disease_name "faringite" \
     --pos_filename "faringite_pos.feather" \
@@ -107,7 +107,7 @@ python outpatient_pipeline.py \
 ### 2. Multi-Column Pipeline with LinearSVC (Train/Test Split)
 
 ```bash
-python outpatient_pipeline.py \
+python primary_care_pipeline.py \
     --data_dir "/path/to/project/data" \
     --disease_name "otite" \
     --pos_filename "otite_pos.csv" \
@@ -121,11 +121,11 @@ python outpatient_pipeline.py \
 ### 3. Synthetic smoke run (no real data needed)
 
 ```bash
-python outpatient/outpatient_pipeline.py \
+python primary_care/primary_care_pipeline.py \
     --data_dir data/example \
     --disease_name bronchiolite \
-    --pos_filename outpatient_pos.csv \
-    --neg_filename outpatient_neg.csv \
+    --pos_filename primary_care_pos.csv \
+    --neg_filename primary_care_neg.csv \
     --multi_column --classifier linearsvc --eval_method split
 ```
 

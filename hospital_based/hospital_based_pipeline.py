@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Inpatient clinical text classification pipeline (Random Forest baseline).
+"""Hospital-based setting clinical text classification pipeline (Random Forest baseline).
 
-Classifies inpatient discharge summaries / hospital reports for a target
+Classifies discharge summaries / hospital reports from the hospital-based setting for a target
 medical condition using classical machine learning:
 
   * ``pipe_s1`` : regex extraction of diagnosis sub-phrases
@@ -114,7 +114,7 @@ class ExtractSubPhrases(BaseEstimator, TransformerMixin):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
-        description="Shallow Learning Model (RandomForest Inpatient NLP Pipeline) - Generalized for Medical Text Classification"
+        description="Shallow Learning Model (RandomForest Hospital-based setting NLP Pipeline) - Generalized for Medical Text Classification"
     )
     parser.add_argument("--data_dir", type=str, required=True, help="Path to data directory")
     parser.add_argument("--disease_name", type=str, default="disease", help="Target disease name")
@@ -223,7 +223,7 @@ PARAM_DISTRIBUTIONS = {
 def main(argv=None):
     args = parse_args(argv)
     print(f"\n{'=' * 60}")
-    print(f"--- Inpatient NLP Pipeline: {args.disease_name.upper()} ---")
+    print(f"--- Hospital-based setting NLP Pipeline: {args.disease_name.upper()} ---")
     print(f"{'=' * 60}")
 
     merged_df = load_dataset(args.data_dir, args.pos_filename, args.neg_filename)
@@ -309,7 +309,7 @@ def main(argv=None):
     # ------------------------------------------------------------
     # UTC timestamp (the filename suffix 'Z' must actually mean UTC).
     dtn = datetime.now(timezone.utc)
-    fn_pkl = dtn.strftime("%Y_%m_%dT%H_%M_%SZ___") + f"{args.disease_name}_inpatient.pkl"
+    fn_pkl = dtn.strftime("%Y_%m_%dT%H_%M_%SZ___") + f"{args.disease_name}_hospital_based.pkl"
     out_dir = args.output_dir or args.data_dir
     os.makedirs(out_dir, exist_ok=True)
     pkl_full_path = os.path.join(out_dir, fn_pkl)
@@ -319,7 +319,7 @@ def main(argv=None):
         "classification_report": report,
         "datetime": dtn.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "subject": args.disease_name,
-        "source": "inpatient_records",
+        "source": "hospital_based_records",
         "cli_args": vars(args),
         "versions": {
             "python": sys.version.split()[0],

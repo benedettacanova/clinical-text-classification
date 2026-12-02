@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Outpatient clinical text classification pipeline (shallow-learning baseline).
+"""Primary-care setting clinical text classification pipeline (shallow-learning baseline).
 
-Classifies outpatient clinical records (Pedi@net database) for a target
+Classifies clinical records from the primary-care setting (Pedi@net database) for a target
 pediatric condition using classical machine learning:
 
   * Single concatenated text  : diagnoses + ICD-9 codes + (optional) reason
@@ -147,7 +147,7 @@ DISEASE_CHOICES = ["bronchiolite", "otite", "faringite", "bronchite", "laringtra
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
-        description="Shallow Learning Model (Outpatient NLP Pipeline) - Generalized for Medical Text Classification"
+        description="Shallow Learning Model (Primary-care setting NLP Pipeline) - Generalized for Medical Text Classification"
     )
     parser.add_argument("--data_dir", type=str, required=True, help="Path to data directory")
     parser.add_argument("--disease_name", type=str, required=True, choices=DISEASE_CHOICES,
@@ -248,7 +248,7 @@ def load_dataset(data_dir, pos_filename, neg_filename, multi_column):
 def main(argv=None):
     args = parse_args(argv)
     print(f"\n{'=' * 60}")
-    print(f"--- Outpatient NLP Pipeline: {args.disease_name.upper()} ---")
+    print(f"--- Primary-care setting NLP Pipeline: {args.disease_name.upper()} ---")
     print(f"{'=' * 60}")
 
     df_pos, df_neg = load_dataset(args.data_dir, args.pos_filename, args.neg_filename, args.multi_column)
@@ -370,7 +370,7 @@ def main(argv=None):
     # ------------------------------------------------------------
     # UTC timestamp (the filename suffix 'Z' must actually mean UTC).
     dtn = datetime.now(timezone.utc)
-    fn_pkl = dtn.strftime("%Y_%m_%dT%H_%M_%SZ___") + f"{args.disease_name}_outpatient.pkl"
+    fn_pkl = dtn.strftime("%Y_%m_%dT%H_%M_%SZ___") + f"{args.disease_name}_primary_care.pkl"
     out_dir = args.output_dir or args.data_dir
     os.makedirs(out_dir, exist_ok=True)
     pkl_full_path = os.path.join(out_dir, fn_pkl)

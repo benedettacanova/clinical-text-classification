@@ -1,8 +1,8 @@
-"""Unit tests for the inpatient regex extractor and data loading."""
+"""Unit tests for the hospital-based setting regex extractor and data loading."""
 
 import pytest
 
-from inpatient_pipeline import ExtractSubPhrases, extract_diagnosis_context, load_dataset
+from hospital_based_pipeline import ExtractSubPhrases, extract_diagnosis_context, load_dataset
 
 
 def test_extracts_window_after_diagnosis_keyword():

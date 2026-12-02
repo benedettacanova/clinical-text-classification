@@ -9,8 +9,8 @@ Two settings are provided:
 
 | Folder | Documents | Features | Classifier |
 |---|---|---|---|
-| [`inpatient/`](inpatient/) | discharge summaries / hospital reports | diagnosis-subphrase regex extraction + full text (word counts) | Random Forest with `RandomizedSearchCV` tuning |
-| [`outpatient/`](outpatient/) | outpatient records (diagnoses + ICD-9 codes, Pedi@net database) | word counts over diagnoses and/or ICD-9 codes | Logistic Regression / LinearSVC |
+| [`hospital_based/`](hospital_based/) | discharge summaries / hospital reports | diagnosis-subphrase regex extraction + full text (word counts) | Random Forest with `RandomizedSearchCV` tuning |
+| [`primary_care/`](primary_care/) | records from the primary-care setting (diagnoses + ICD-9 codes, Pedi@net database) | word counts over diagnoses and/or ICD-9 codes | Logistic Regression / LinearSVC |
 
 > **Paper reference.** This code accompanies our published evaluation of these
 > baselines. See [`CITATION.cff`](CITATION.cff) and the root README citation
@@ -28,8 +28,8 @@ Two settings are provided:
 
 ```
 .
-├── inpatient/            # inpatient pipeline (Random Forest) + README
-├── outpatient/           # outpatient pipeline (LogReg / LinearSVC) + README
+├── hospital_based/       # hospital-based setting pipeline (Random Forest) + README
+├── primary_care/         # primary-care setting pipeline (LogReg / LinearSVC) + README
 ├── notebooks/            # example run on synthetic data
 ├── data/example/         # SYNTHETIC example datasets (no real data)
 ├── scripts/              # generator for the synthetic example data
@@ -53,20 +53,20 @@ shared** (see [Data availability](#data-availability)). The repository ships
 a small *synthetic* dataset so that everything can still be run end-to-end:
 
 ```bash
-# Inpatient: 5-fold CV, quick hyperparameter sampling
-python inpatient/inpatient_pipeline.py \
+# Hospital-based setting: 5-fold CV, quick hyperparameter sampling
+python hospital_based/hospital_based_pipeline.py \
     --data_dir data/example \
     --disease_name bronchiolitis \
-    --pos_filename inpatient_pos.csv \
-    --neg_filename inpatient_neg.csv \
+    --pos_filename hospital_based_pos.csv \
+    --neg_filename hospital_based_neg.csv \
     --eval_method kfold --n_iter 2
 
-# Outpatient: multi-column pipeline, train/test split
-python outpatient/outpatient_pipeline.py \
+# Primary-care setting: multi-column pipeline, train/test split
+python primary_care/primary_care_pipeline.py \
     --data_dir data/example \
     --disease_name bronchiolite \
-    --pos_filename outpatient_pos.csv \
-    --neg_filename outpatient_neg.csv \
+    --pos_filename primary_care_pos.csv \
+    --neg_filename primary_care_neg.csv \
     --multi_column --classifier linearsvc --eval_method split
 ```
 
@@ -86,16 +86,16 @@ run of both pipelines on the synthetic data for every push/PR.
 ## Your own data
 
 See the per-pipeline READMEs for the required columns:
-[inpatient](inpatient/README.md#dataset-structure) ·
-[outpatient](outpatient/README.md#dataset-structure).
+[Hospital-based setting](hospital_based/README.md#dataset-structure) ·
+[Primary-care setting](primary_care/README.md#dataset-structure).
 
 ## Methodological notes (please read before citing)
 
-* **ICD-9 features can be circular.** In the outpatient setting positives are
+* **ICD-9 features can be circular.** In the primary-care setting positives are
   often *defined* by diagnosis codes; feeding the same ICD-9 codes as
   features measures "can the model recover the code" more than "can the model
   read text". To measure text-only performance, drop the `*_icd9` columns.
-* **Diagnosis extraction is first-match-only.** The inpatient extractor keeps
+* **Diagnosis extraction is first-match-only.** The hospital-based setting extractor keeps
   a single window around the first diagnosis keyword found, by design
   (paper version); documents with several diagnosis sections contribute only
   the first one.
@@ -107,7 +107,7 @@ See the per-pipeline READMEs for the required columns:
 ## Data availability
 
 The real datasets are patient records stored in protected hospital databases
-(Pedi@net and inpatient document archives). They contain personal health
+(Pedi@net and hospital-based setting document archives). They contain personal health
 information and cannot be publicly distributed. Please open a GitHub issue or
 contact the maintainer to discuss data-access requests through the appropriate
 institutional channels.

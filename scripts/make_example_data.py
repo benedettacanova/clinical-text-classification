@@ -16,7 +16,7 @@ import random
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "example")
 
 # ---------------------------------------------------------------------------
-# Inpatient: discharge summaries (columns: guiddocumento, testo)
+# Hospital-based setting: discharge summaries (columns: guiddocumento, testo)
 # ---------------------------------------------------------------------------
 POS_INTRO = [
     "Si dimette in data odierna, ricoverata in data {data} presso il nostro reparto per",
@@ -50,7 +50,7 @@ NEG_TAIL = [
 ]
 
 # ---------------------------------------------------------------------------
-# Outpatient: records (columns: guidpaziente, diagnosi1..3, diagnosi1..3_icd9, motivo)
+# Primary-care setting: records (columns: guidpaziente, diagnosi1..3, diagnosi1..3_icd9, motivo)
 # ---------------------------------------------------------------------------
 POS_OUT = [
     ("bronchiolite", "466.0", "", "", "", "", "difficolta respiratoria e tosse"),
@@ -90,7 +90,7 @@ def main():
     rng = random.Random(20261117)
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    # -- inpatient
+    # -- hospital-based setting
     pos_rows, neg_rows = [], []
     for i in range(60):
         data = f"{rng.randint(1,28):02d}/{rng.randint(1,12):02d}/{rng.choice(['24','25'])}"
@@ -100,10 +100,10 @@ def main():
     for i in range(60):
         testo = rng.choice(NEG_TEMPLATES).format(tail=rng.choice(NEG_TAIL))
         neg_rows.append([fake_guid(rng, "FAKEPZ"), testo])
-    write_csv(os.path.join(OUT_DIR, "inpatient_pos.csv"), ["guiddocumento", "testo"], pos_rows)
-    write_csv(os.path.join(OUT_DIR, "inpatient_neg.csv"), ["guiddocumento", "testo"], neg_rows)
+    write_csv(os.path.join(OUT_DIR, "hospital_based_pos.csv"), ["guiddocumento", "testo"], pos_rows)
+    write_csv(os.path.join(OUT_DIR, "hospital_based_neg.csv"), ["guiddocumento", "testo"], neg_rows)
 
-    # -- outpatient (also carries *_icd9 columns so --multi_column works)
+    # -- primary-care setting (also carries *_icd9 columns so --multi_column works)
     header = ["guidpaziente",
               "diagnosi1", "diagnosi1_icd9",
               "diagnosi2", "diagnosi2_icd9",
@@ -117,8 +117,8 @@ def main():
     for i in range(60):
         d1, c1, d2, c2, d3, c3, motivo = NEG_OUT[i % len(NEG_OUT)]
         neg_rows.append([fake_guid(rng, "FAKEPZ"), d1, c1, d2, c2, d3, c3, motivo])
-    write_csv(os.path.join(OUT_DIR, "outpatient_pos.csv"), header, pos_rows)
-    write_csv(os.path.join(OUT_DIR, "outpatient_neg.csv"), header, neg_rows)
+    write_csv(os.path.join(OUT_DIR, "primary_care_pos.csv"), header, pos_rows)
+    write_csv(os.path.join(OUT_DIR, "primary_care_neg.csv"), header, neg_rows)
 
 
 if __name__ == "__main__":
