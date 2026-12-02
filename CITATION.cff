@@ -34,7 +34,6 @@ authors:
     given-names: Anna
 license: MIT
 year: 2026
-# TODO: sostituisci con l'URL della repo una volta creata
 repository-code: "https://github.com/benedettacanova/clinical-text-classification"
 keywords:
   - clinical-text-classification
