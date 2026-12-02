@@ -1,12 +1,37 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below and reference the associated paper."
 type: software
-title: "Classical machine-learning baselines for pediatric clinical text classification (inpatient and outpatient)"
+title: "Classical machine-learning baselines for pediatric clinical text classification (primary-care and hospital-based settings)"
 version: "1.0.0"
 authors:
   - family-names: Canova
     given-names: Benedetta
-  # TODO: aggiungi qui gli altri autori del paper
+  - family-names: Rigamonti
+    given-names: Vera
+  - family-names: Boracchini 
+    given-names: Riccardo
+  - family-names: Arpini
+    given-names: Carlo
+  - family-names: Lotano
+    given-names: Emmanuele
+  - family-names: La Vecchia
+    given-names: Adriano
+  - family-names: Di Pietro
+    given-names: Giada
+  - family-names: Masenello
+    given-names: Sofia
+  - family-names: Giaquinto
+    given-names: Carlo
+  - family-names: Barbieri
+    given-names: Elisa
+  - family-names: Brigadoi
+    given-names: Giulia
+  - family-names: Donà
+    given-names: Daniele
+  - family-names: Cesarini
+    given-names: Mirko
+  - family-names: Cantarutti
+    given-names: Anna
 license: MIT
 year: 2026
 # TODO: sostituisci con l'URL della repo una volta creata
